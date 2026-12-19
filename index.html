@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday 🎂</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #16002e, #45005e, #13002b);
+    color: white;
+    text-align: center;
+}
+
+.container {
+    width: 90%;
+    max-width: 420px;
+    padding: 35px 20px;
+    background: rgba(255,255,255,0.10);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 25px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 0 35px rgba(255,0,200,0.25);
+    z-index: 2;
+    animation: appear 1.5s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: scale(0.7);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.cake {
+    font-size: 75px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+h1 {
+    font-size: 34px;
+    margin: 15px 0;
+    color: #ffb6f5;
+    text-shadow: 0 0 15px #ff00cc;
+}
+
+.name {
+    font-size: 28px;
+    font-weight: bold;
+    color: #ffe66d;
+    margin-bottom: 15px;
+}
+
+p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #f8eaff;
+}
+
+button {
+    margin-top: 25px;
+    padding: 13px 28px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(45deg, #ff00cc, #ff66a3);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 20px #ff00cc;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+}
+
+#message {
+    display: none;
+    margin-top: 20px;
+    color: #ffe6fa;
+    animation: appear 1s ease;
+}
+
+.balloon {
+    position: absolute;
+    bottom: -100px;
+    font-size: 40px;
+    animation: float 8s linear infinite;
+    z-index: 1;
+}
+
+@keyframes float {
+    0% { transform: translateY(0); opacity: 0; }
+    20% { opacity: 1; }
+    100% { transform: translateY(-120vh); opacity: 0; }
+}
+
+@media(max-width: 480px) {
+    h1 { font-size: 29px; }
+    .name { font-size: 24px; }
+    .container { padding: 30px 17px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="cake">🎂</div>
+
+    <h1>Happy Birthday!</h1>
+
+    <div class="name">Dear Bestie ❤️</div>
+
+    <p>
+        Today is your special day! 🥳
+        May your life be filled with happiness,
+        endless love, beautiful memories
+        and unlimited success.
+    </p>
+
+    <button onclick="showMessage()">
+        Open Your Surprise 🎁
+    </button>
+
+    <div id="message">
+        <h2>💖 Special Wishes 💖</h2>
+        <p>
+            Keep smiling, keep shining
+            and never stop chasing your dreams.
+            You deserve all the happiness
+            in the world! 🎉
+            <br><br>
+            Once Again, Happy Birthday! 🥳❤️
+        </p>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+<script>
+function showMessage() {
+    document.getElementById("message").style.display = "block";
+
+    // Confetti animation
+    var duration = 4 * 1000;
+    var end = Date.now() + duration;
+
+    (function frame() {
+        confetti({
+            particleCount: 5,
+            angle: 60,
+            spread: 65,
+            origin: { x: 0 }
+        });
+
+        confetti({
+            particleCount: 5,
+            angle: 120,
+            spread: 65,
+            origin: { x: 1 }
+        });
+
+        if (Date.now() < end) {
+            requestAnimationFrame(frame);
+        }
+    })();
+}
+
+// Floating balloons
+const balloons = ["🎈", "💜", "🎉", "✨"];
+
+setInterval(() => {
+    const balloon = document.createElement("div");
+    balloon.className = "balloon";
+    balloon.innerHTML =
+        balloons[Math.floor(Math.random() * balloons.length)];
+
+    balloon.style.left = Math.random() * 100 + "vw";
+    balloon.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+    document.body.appendChild(balloon);
+
+    setTimeout(() => balloon.remove(), 10000);
+}, 700);
+
+// Initial confetti
+setTimeout(() => {
+    confetti({
+        particleCount: 120,
+        spread: 100,
+        origin: { y: 0.6 }
+    });
+}, 1000);
+</script>
+
+</body>
+</html>
